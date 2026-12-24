@@ -1,6 +1,7 @@
 # Patram 1.5 — Zero Silent Errors (3-Gate Verifier)
 
-**BharatGen Patram Innovision Hackathon · Track 3 (Zero Silent Errors)**
+**BharatGen Patram Innovision Hackathon · Track 3 (Zero Silent Errors)**  
+**Live Demo:** [patram-zero-silent-errors.streamlit.app](https://patram-zero-silent-errors.streamlit.app/)
 
 In finance, insurance, and tax workflows, a wrong invoice total that slips through silently is far worse than no answer at all. This repository wraps **BharatGen's `Patram1.5-7B`** in a lightweight **3-Gate Verification Layer** that classifies every document into **`accept`**, **`send_for_review`**, or **`abstain`**.
 
@@ -49,14 +50,47 @@ In finance, insurance, and tax workflows, a wrong invoice total that slips throu
 
 ---
 
+## Repository Structure
+
+```text
+patram-zero-silent-errors/
+├── app.py                       # Interactive Streamlit dashboard (no GPU required)
+├── eval.py                      # One-command Baseline vs. 3-Gate benchmark
+├── requirements.txt             # Lightweight dependencies for Streamlit UI
+├── requirements-gpu.txt         # Full GPU dependencies for Patram 1.5 evaluation
+├── src/
+│   ├── patram_client.py         # Hugging Face Transformers client for Patram 1.5
+│   ├── recovery.py              # OpenCV sharpen & totals-region crop recovery
+│   └── verifier.py              # 3-Gate verification engine (accept / send_for_review / abstain)
+├── scripts/
+│   └── generate_stress_tests.py # Generates 40 synthetic invoices + ground_truth.json
+├── data/stress_test/            # 40 safe synthetic invoices (clean, degraded, missing, injected)
+└── results/                     # Saved 90-doc evaluation outputs and trade-off chart
+```
+
+---
+
 ## Reproducing the Evaluation (One Command)
 
-Requires a 24 GB+ GPU (tested on free Kaggle `GPU T4 x2` with `HF_TOKEN` for gated `bharatgenai/Patram1.5-7B`):
+Requires a 24 GB+ GPU (tested on free Kaggle `GPU T4 x2` with an `HF_TOKEN` granted access to `bharatgenai/Patram1.5-7B`):
 
 ```bash
+git clone [https://github.com/Tejas08wi/patram-zero-silent-errors.git](https://github.com/Tejas08wi/patram-zero-silent-errors.git)
+cd patram-zero-silent-errors
 pip install -r requirements-gpu.txt
-pip install transformers==4.57.6 accelerate einops
 export HF_TOKEN="your_hf_token"
 
 # Run full 90-doc benchmark (40 synthetic stress tests + 50 CORD-v2 receipts)
 python eval.py --dataset all --cord-limit 50
+```
+
+Outputs are saved to `results/eval_summary.csv`, `results/eval_details.json`, and `results/tradeoff_chart.png`.
+
+---
+
+## Running the Interactive Demo Locally (No GPU Required)
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
