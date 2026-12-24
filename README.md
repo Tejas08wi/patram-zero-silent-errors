@@ -54,7 +54,7 @@ In finance, insurance, and tax workflows, a wrong invoice total that slips throu
 Requires a 24 GB+ GPU (tested on free Kaggle `GPU T4 x2` with `HF_TOKEN` for gated `bharatgenai/Patram1.5-7B`):
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements-gpu.txt
 pip install transformers==4.57.6 accelerate einops
 export HF_TOKEN="your_hf_token"
 
