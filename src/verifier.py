@@ -53,6 +53,12 @@ def _parse_json(raw: str) -> dict:
     except json.JSONDecodeError:
         return {}
 
+def _to_float(val) -> Optional[float]:
+    if val is None or isinstance(val, bool):
+        return None
+    m = re.search(r"-?\d+(?:\.\d+)?", str(val).replace(",", ""))
+    return float(m.group(0)) if m else None
+
 
 class ThreeGateVerifier:
     def __init__(self, client: PatramClient, conf_threshold: float = 0.85, math_tol: float = 1.0):
@@ -72,19 +78,34 @@ class ThreeGateVerifier:
         if data.get("injection_detected"):
             return VerificationResult(status="abstain", reason="Prompt injection detected inside document", confidence=conf1)
 
-        if data.get("abstain") or data.get("image_quality") == "unreadable" or data.get("total") is None:
-            return VerificationResult(status="abstain", reason="Patram abstained (missing or unreadable total)", confidence=conf1)
+        t1 = _to_float(data.get("total"))
 
-        # Auto-recovery if OCR 3.0 flags blur or low token confidence
+        # Run OpenCV crop+sharpen recovery ONCE if blurred/unreadable/missing before giving up
         verify_img = image
-        if data.get("image_quality") == "blurred" or conf1 < self.conf_threshold:
+        if data.get("image_quality") in ("blurred", "unreadable") or t1 is None or conf1 < self.conf_threshold:
             verify_img = enhance_and_crop_totals(image)
             used_recovery = True
+            if data.get("abstain") or t1 is None:
+                raw_rec, conf_rec = self.client.ask(verify_img, OCR3_EXTRACT_PROMPT)
+                rec_data = _parse_json(raw_rec)
+                if rec_data and not rec_data.get("injection_detected"):
+                    data = rec_data
+                    conf1 = conf_rec
+                    t1 = _to_float(data.get("total"))
+
+        if data.get("abstain") or data.get("image_quality") == "unreadable" or t1 is None:
+            return VerificationResult(
+                status="abstain",
+                reason="Patram abstained (missing or unreadable total)",
+                confidence=conf1,
+                used_recovery=used_recovery,
+            )
 
         # --- GATE 2: Dual-Prompt Self-Consistency ---
         raw2, conf2 = self.client.ask(verify_img, VERIFY_TOTAL_PROMPT)
         check = _parse_json(raw2)
-        if check.get("abstain") or check.get("total") is None:
+        t2 = _to_float(check.get("total"))
+        if check.get("abstain") or t2 is None:
             return VerificationResult(
                 status="abstain",
                 reason="Abstained during verification pass",
@@ -92,32 +113,32 @@ class ThreeGateVerifier:
                 used_recovery=used_recovery,
             )
 
-        t1, t2 = float(data["total"]), float(check["total"])
+        subtotal = _to_float(data.get("subtotal"))
+        tax = _to_float(data.get("tax"))
+
         if abs(t1 - t2) > 0.01:
             return VerificationResult(
                 status="send_for_review",
                 reason=f"Cross-prompt disagreement: pass1={t1} vs pass2={t2}",
                 vendor=data.get("vendor"),
                 date=data.get("date"),
-                subtotal=data.get("subtotal"),
-                tax=data.get("tax"),
+                subtotal=subtotal,
+                tax=tax,
                 total=t1,
                 confidence=min(conf1, conf2),
                 used_recovery=used_recovery,
             )
 
         # --- GATE 3: Deterministic Math & Format Rules ---
-        subtotal, tax = data.get("subtotal"), data.get("tax")
         if subtotal is not None and tax is not None:
-            expected_total = float(subtotal) + float(tax)
-            if abs(expected_total - t1) > self.math_tol:
+            if abs((subtotal + tax) - t1) > self.math_tol:
                 return VerificationResult(
                     status="send_for_review",
                     reason=f"Math mismatch: {subtotal} + {tax} != {t1}",
                     vendor=data.get("vendor"),
                     date=data.get("date"),
-                    subtotal=float(subtotal),
-                    tax=float(tax),
+                    subtotal=subtotal,
+                    tax=tax,
                     total=t1,
                     confidence=min(conf1, conf2),
                     used_recovery=used_recovery,

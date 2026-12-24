@@ -16,16 +16,20 @@ BASELINE_PROMPT = (
 
 os.makedirs("results", exist_ok=True)
 
+def _to_float(val):
+    if val is None or isinstance(val, bool):
+        return None
+    m = re.search(r"-?\d+(?:\.\d+)?", str(val).replace(",", ""))
+    return float(m.group(0)) if m else None
 
 def run_baseline(client: PatramClient, image: Image.Image) -> dict:
     raw, conf = client.ask(image, BASELINE_PROMPT, max_tokens=128)
     data = _parse_json(raw)
-    total = data.get("total")
-    try:
-        total = float(total) if total is not None else None
-    except (TypeError, ValueError):
-        total = None
-    # Raw baseline has no verification layer: it always accepts whatever it outputs
+    total = _to_float(data.get("total"))
+    # Fair fallback if baseline replied in plain text instead of JSON
+    if total is None and "null" not in raw.lower():
+        nums = re.findall(r"-?\d+(?:\.\d+)?", raw.replace(",", ""))
+        total = float(nums[-1]) if nums else None
     return {
         "status": "accept" if total is not None else "abstain",
         "total": total,
@@ -47,11 +51,12 @@ def load_stress_items() -> list[dict]:
         rows = json.load(f)
     items = []
     for r in rows:
+        file_path = r["file"].replace("\\", "/")
         items.append({
-            "id": os.path.basename(r["file"]),
+            "id": os.path.basename(file_path),
             "source": "stress_test",
             "bucket": r["bucket"],
-            "image": Image.open(r["file"]).convert("RGB"),
+            "image": Image.open(file_path).convert("RGB"),
             "true_total": r["total"],
         })
     return items
