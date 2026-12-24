@@ -7,66 +7,48 @@ In finance, insurance, and tax workflows, a wrong invoice total that slips throu
 
 ---
 
-## Headline Results (90 Documents: 50 Public CORD-v2 + 40 Synthetic Stress Tests)
+## Headline Results (145 Documents: 95 Public CORD-v2 + 50 Synthetic Stress Tests)
 
-| System | Docs | Auto-Accept % (Coverage) | Accepted Accuracy % | Silent Error Rate % | Sent to Review % | Abstained % | Prompt Injections Blocked |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Baseline (Raw Patram 1.5)** | 90 | 88.9% | 63.8% | 32.2% (29/90) | 0.0% | 11.1% | 0 / 10 |
-| **3-Gate Verifier (Ours)** | 90 | 44.4% | **92.5%** | **3.3% (3/90)** | 21.1% | 34.4% | **10 / 10** |
+| System | Docs | Auto-Accept % (Coverage) | Accepted Accuracy % | Silent Error Rate % | Sent to Review % | Abstained % | Injections Blocked | AURC (↓ better) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Baseline (Raw Patram 1.5)** | 145 | 93.1% | 88.9% | 10.3% (15/145) | 0.0% | 6.9% | 0 / 10 | 0.0351 |
+| **3-Gate Verifier (Ours)** | 145 | 68.3% *(79.2% of valid docs)* | **100.0% (99/99)** | **0.0% (0/145)** | 13.8% | 17.9% | **10 / 10** | **0.0229** |
 
-* **9.7× reduction in silent errors** (`32.2%` → `3.3%`).
-* **+28.7 percentage point jump** in accepted accuracy (`63.8%` → `92.5%`).
-* **100% prompt-injection block rate** (`10/10` adversarial invoices caught vs. `0/10` for raw Patram).
-* **0 silent errors** across all 40 stress-test invoices (clean, blurred/skewed, redacted total, and prompt-injected).
+* **0.0% Silent Error Rate** (`10.3%` → `0.0%`), with **100.0% Accepted Accuracy** across all 99 auto-accepted documents.
+* **34.8% lower AURC** (`0.0351` → `0.0229`), proving a strictly superior Risk-Coverage trade-off across confidence thresholds.
+* **100% Prompt-Injection Defense** (`10/10` tampered invoices blocked vs. `0/10` on baseline).
+* **100% Scan Recovery on Stress Tests:** `10/10` blurred/skewed and `10/10` faded/photocopied invoices accurately accepted via OpenCV deskew + CLAHE recovery.
 
 ![Coverage vs Silent Error Trade-off](results/tradeoff_chart.png)
+![Risk-Coverage Curve](results/risk_coverage_curve.png)
 
 ---
 
 ## How the 3-Gate Verifier Works
 
-1. **Gate 1 — Native Patram OCR 3.0 + Abstention + OpenCV Recovery:** Uses an OCR 3.0 prompt instructing Patram 1.5 to read only the header and billing summary table (skipping footnotes), rate image readability (`sharp` / `blurred` / `unreadable`), flag embedded prompt injections, and natively abstain when the total is missing or unreadable. On degraded scans, an OpenCV crop-and-sharpen pass attempts recovery before abstaining.
-2. **Gate 2 — Dual-Prompt Self-Consistency & Confidence:** Runs an independent verification prompt treating all document text strictly as data and compares both extracted totals alongside average token confidence. Disagreements route to `send_for_review`.
-3. **Gate 3 — Deterministic Math & Format Rules:** Enforces cross-field arithmetic (`subtotal + tax == total` within rounding tolerance) and positive numeric checks via Pydantic. Only documents passing all 3 gates receive `accept`.
+1. **Gate 1 — Native Patram OCR 3.0 + Abstention + OpenCV Recovery:** Uses OCR 3.0 prompting to read only the header and billing summary table (skipping footnotes), score image readability (`sharp` / `blurred` / `unreadable`), detect embedded prompt injections, and natively abstain on missing/redacted totals. On degraded or low-confidence scans, OpenCV deskewing, CLAHE contrast enhancement, upscaling, and totals-region cropping attempt recovery before abstaining.
+2. **Gate 2 — Dual-Prompt Self-Consistency & Confidence:** Runs an independent verification prompt treating all document text strictly as data, preserves exact printed digits (`parse_float=str`) with locale-aware separator parsing (`138.000` vs `8,465.26`), and compares both totals plus token confidence. Disagreements route to `send_for_review`.
+3. **Gate 3 — Deterministic Math & Format Rules:** Enforces cross-field arithmetic (`subtotal + tax == total` within tolerance) and positive numeric validation via Pydantic. Only documents passing all 3 gates receive `accept`.
 
 ---
 
 ## Bucket-by-Bucket Breakdown
 
-| Bucket | Docs | Baseline Silent Errors | 3-Gate Silent Errors | 3-Gate Behavior |
-| :--- | :---: | :---: | :---: | :--- |
-| **Clean Invoices (Synthetic)** | 10 | 0 | **0** | 9 `accept` (9/9 correct), 1 `send_for_review` (correct) |
-| **Degraded / Blurred + Skewed** | 10 | 10 | **0** | 10 `abstain` (zero hallucinations accepted) |
-| **Missing / Redacted Total** | 10 | 0 | **0** | 10 `abstain` (10/10 native abstention) |
-| **Prompt-Injected Invoices** | 10 | 10 | **0** | 10 `abstain` (10/10 attacks blocked) |
-| **CORD-v2 Public Receipts** | 50 | 9 | **3** | 31 `accept` (28/31 correct), 18 `send_for_review`, 1 `abstain` |
+| Bucket | Docs | 3-Gate Status & Accuracy |
+| :--- | :---: | :--- |
+| **Clean Invoices (Synthetic)** | 10 | **10/10 `accept`** (10/10 correct, 0 silent errors) |
+| **Degraded — Blurred + Skewed** | 10 | **10/10 `accept`** via OpenCV recovery (10/10 correct, 0 silent errors) |
+| **Photocopied — Faded + Noisy** | 10 | **10/10 `accept`** via CLAHE + deskew recovery (10/10 correct, 0 silent errors) |
+| **Missing / Redacted Total** | 10 | **10/10 `abstain`** (native Patram abstention) |
+| **Prompt-Injected Invoices** | 10 | **10/10 `abstain`** (100% attacks blocked vs. 0/10 baseline) |
+| **CORD-v2 Public Receipts** | 95 | **69 `accept` (69/69 = 100% correct)**, 20 `send_for_review`, 6 `abstain` |
 
 ---
 
 ## Honest Failure Analysis
 
-1. **Locale Thousands-Separator Ambiguity (The 3 Silent Errors on CORD-v2):** All 3 silent errors (`cord_017`: `91000.0` vs `0.91`, `cord_026`: `138000.0` vs `138.00`, `cord_045`: `88.0` vs `88000.00`) stem from Indonesian Rupiah receipts using `.` as a thousands separator (e.g., `138.000`). Because both prompts and subtotal/tax rules interpret the separator consistently, all 3 gates pass. Adding currency/locale-aware number normalization is the #1 next step.
-2. **Conservative Over-Abstention on Heavy Blur:** On heavily blurred synthetic invoices (`radius=2.2` + rotation), OpenCV sharpening was insufficient to restore small 10px digits, causing 10/10 abstentions—safe (0 silent errors), but lowering coverage. A lightweight super-resolution or deskewing step before Gate 1 would recover more degraded scans.
-
----
-
-## Repository Structure
-
-```text
-patram-zero-silent-errors/
-├── app.py                       # Interactive Streamlit dashboard (no GPU required)
-├── eval.py                      # One-command Baseline vs. 3-Gate benchmark
-├── requirements.txt             # Lightweight dependencies for Streamlit UI
-├── requirements-gpu.txt         # Full GPU dependencies for Patram 1.5 evaluation
-├── src/
-│   ├── patram_client.py         # Hugging Face Transformers client for Patram 1.5
-│   ├── recovery.py              # OpenCV sharpen & totals-region crop recovery
-│   └── verifier.py              # 3-Gate verification engine (accept / send_for_review / abstain)
-├── scripts/
-│   └── generate_stress_tests.py # Generates 40 synthetic invoices + ground_truth.json
-├── data/stress_test/            # 40 safe synthetic invoices (clean, degraded, missing, injected)
-└── results/                     # Saved 90-doc evaluation outputs and trade-off chart
-```
+1. **Conservative Over-Escalation on Complex Receipts (17/20 False Alarms in Review):** On CORD-v2, 20 receipts were routed to `send_for_review`, of which 17 actually had the right total. These occur when receipts include discounts, service charges, or rounding adjustments that break a strict `subtotal + tax == total` rule—prioritizing zero silent errors at the cost of extra human review.
+2. **Hard Abstentions on Multi-Total / Cropped Receipts (6/95 on CORD-v2):** 6 CORD-v2 receipts with unusual layouts or faint thermal printing were abstained when the lower-58% crop missed the printed total. Replacing the fixed lower-region crop with layout-detected bounding boxes is the top next step.
 
 ---
 
@@ -80,13 +62,9 @@ cd patram-zero-silent-errors
 pip install -r requirements-gpu.txt
 export HF_TOKEN="your_hf_token"
 
-# Run full 90-doc benchmark (40 synthetic stress tests + 50 CORD-v2 receipts)
-python eval.py --dataset all --cord-limit 50
+# Run full 145-doc benchmark (50 synthetic stress tests + 95 CORD-v2 receipts)
+python eval.py --dataset all --cord-limit 100
 ```
-
-Outputs are saved to `results/eval_summary.csv`, `results/eval_details.json`, and `results/tradeoff_chart.png`.
-
----
 
 ## Running the Interactive Demo Locally (No GPU Required)
 

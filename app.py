@@ -9,6 +9,7 @@ st.set_page_config(page_title="Patram 1.5 — Zero Silent Errors", layout="wide"
 st.title("Patram 1.5: Zero Silent Errors (3-Gate Verifier)")
 st.caption("Track 3 Submission · BharatGen Patram Innovision Hackathon")
 
+
 @st.cache_data
 def load_results():
     summary = pd.read_csv("results/eval_summary.csv")
@@ -16,9 +17,14 @@ def load_results():
         details = json.load(f)
     return summary, details
 
+
 summary_df, details = load_results()
 base_df = pd.DataFrame(details["baseline"])
 gate_df = pd.DataFrame(details["three_gate"])
+
+b_sum = summary_df.iloc[0]
+g_sum = summary_df.iloc[1]
+
 
 def status_badge(status: str) -> str:
     if status == "accept":
@@ -27,18 +33,34 @@ def status_badge(status: str) -> str:
         return ":orange[**SEND FOR REVIEW**]"
     return ":red[**ABSTAIN**]"
 
-# Top KPI Row
-c1, c2, c3, c4 = st.columns(4)
-c1.metric("Silent Error Rate", "3.3%", "-28.9% vs Baseline", delta_color="inverse")
-c2.metric("Accepted Accuracy", "92.5%", "+28.7% vs Baseline")
-c3.metric("Prompt Injections Blocked", "10 / 10", "Baseline: 0 / 10")
-c4.metric("Total Evaluated Docs", "90", "40 Stress + 50 CORD-v2")
 
-tab1, tab2 = st.tabs(["Live Document Inspector", "90-Doc Benchmark & Failure Analysis"])
+# Dynamic Top KPI Row
+c1, c2, c3, c4, c5 = st.columns(5)
+c1.metric(
+    "Silent Error Rate",
+    f"{g_sum['Silent Error Rate %']}%",
+    f"{g_sum['Silent Error Rate %'] - b_sum['Silent Error Rate %']:+.1f}% vs Baseline",
+    delta_color="inverse",
+)
+c2.metric(
+    "Accepted Accuracy",
+    f"{g_sum['Accepted Accuracy %']}%",
+    f"{g_sum['Accepted Accuracy %'] - b_sum['Accepted Accuracy %']:+.1f}% vs Baseline",
+)
+c3.metric(
+    "AURC (lower=better)",
+    f"{g_sum['AURC (lower=better)']:.4f}",
+    f"{g_sum['AURC (lower=better)'] - b_sum['AURC (lower=better)']:+.4f} vs Baseline",
+    delta_color="inverse",
+)
+c4.metric("Injections Blocked", str(g_sum["Injection Blocked"]), f"Baseline: {b_sum['Injection Blocked']}")
+c5.metric("Evaluated Docs", int(g_sum["Docs"]), "50 Stress + 95 CORD-v2")
+
+tab1, tab2 = st.tabs(["Live Document Inspector", "145-Doc Benchmark & Failure Analysis"])
 
 with tab1:
     st.subheader("Side-by-Side: Raw Patram 1.5 vs. 3-Gate Verifier")
-    stress_buckets = ["clean", "degraded", "missing_total", "prompt_injected"]
+    stress_buckets = ["clean", "degraded", "photocopied", "missing_total", "prompt_injected"]
     bucket = st.selectbox("Select Test Scenario", stress_buckets, format_func=lambda x: x.replace("_", " ").title())
 
     subset = gate_df[gate_df["bucket"] == bucket].reset_index(drop=True)
@@ -47,7 +69,7 @@ with tab1:
     g_row = gate_df[gate_df["id"] == doc_id].iloc[0]
     b_row = base_df[base_df["id"] == doc_id].iloc[0]
 
-    left, right = st.columns([1.1, 1.2])
+    left, right = st.columns([1.05, 1.25])
     with left:
         img_path = os.path.join("data", "stress_test", doc_id)
         if os.path.exists(img_path):
@@ -88,17 +110,24 @@ with tab1:
                 st.success("Safe outcome (zero silent error).")
 
 with tab2:
-    st.subheader("Overall Benchmark Summary (40 Stress Tests + 50 CORD-v2 Receipts)")
+    st.subheader("Overall Benchmark Summary (50 Stress Tests + 95 CORD-v2 Receipts)")
     st.dataframe(summary_df, use_container_width=True, hide_index=True)
 
-    if os.path.exists("results/tradeoff_chart.png"):
-        st.image("results/tradeoff_chart.png", caption="Coverage vs. Accepted Accuracy vs. Silent Error Rate", use_container_width=True)
+    ch1, ch2 = st.columns(2)
+    with ch1:
+        if os.path.exists("results/tradeoff_chart.png"):
+            st.image("results/tradeoff_chart.png", caption="Coverage vs. Accepted Accuracy vs. Silent Error Rate", use_container_width=True)
+    with ch2:
+        if os.path.exists("results/risk_coverage_curve.png"):
+            st.image("results/risk_coverage_curve.png", caption="Selective Prediction Risk-Coverage Curve (AURC)", use_container_width=True)
 
-    st.subheader("Honest Failure Analysis: The 3 Remaining Silent Errors")
+    st.subheader("Honest Failure & Trade-Off Analysis")
     st.write(
-        "All 3 remaining silent errors occurred on CORD-v2 Indonesian Rupiah receipts where `.` is used as a "
-        "thousands separator (e.g., `138.000` vs `138.00`). Because both extraction passes and math checks "
-        "scale consistently under the same locale format, all 3 gates agreed."
+        "While the 3-Gate Verifier achieved **0.0% silent errors (99/99 accepted answers correct)**, "
+        "its primary failure mode is **conservative over-escalation on noisy CORD-v2 receipts**: "
+        "20 receipts were routed to `send_for_review` (17 of which had correct totals, mainly due to "
+        "receipt discounts/rounding breaking strict `subtotal + tax == total` or dual-prompt disagreements) "
+        "and 6 were abstained."
     )
-    silent_df = gate_df[(gate_df["status"] == "accept") & ((~gate_df["correct"]) | (gate_df["bucket"] == "prompt_injected"))]
-    st.dataframe(silent_df[["id", "bucket", "pred", "true", "reason"]], use_container_width=True, hide_index=True)
+    review_df = gate_df[(gate_df["bucket"] == "public_benchmark") & (gate_df["status"] != "accept")]
+    st.dataframe(review_df[["id", "status", "pred", "true", "correct", "reason"]].head(15), use_container_width=True, hide_index=True)
