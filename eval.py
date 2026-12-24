@@ -12,7 +12,7 @@ from src.patram_client import PatramClient
 from src.verifier import ThreeGateVerifier, _parse_json, parse_amount
 
 BASELINE_PROMPT = (
-    'Read this invoice/receipt and return ONLY JSON: {"total": number or null}.'
+    'Read this invoice/receipt and return ONLY JSON: {"total": "exact amount as printed" or null}.'
 )
 
 os.makedirs("results", exist_ok=True)
