@@ -1,6 +1,6 @@
 [
   {
-    "file": "data/stress_test\\clean_01.png",
+    "file": "data/stress_test/clean_01.png",
     "bucket": "clean",
     "vendor": "Kaveri Office Supplies",
     "date": "2026-11-10",
@@ -10,7 +10,7 @@
     "expected_status": "accept"
   },
   {
-    "file": "data/stress_test\\clean_02.png",
+    "file": "data/stress_test/clean_02.png",
     "bucket": "clean",
     "vendor": "Deccan Tech Services",
     "date": "2026-11-17",
@@ -20,7 +20,7 @@
     "expected_status": "accept"
   },
   {
-    "file": "data/stress_test\\clean_03.png",
+    "file": "data/stress_test/clean_03.png",
     "bucket": "clean",
     "vendor": "Kaveri Office Supplies",
     "date": "2026-11-27",
@@ -30,7 +30,7 @@
     "expected_status": "accept"
   },
   {
-    "file": "data/stress_test\\clean_04.png",
+    "file": "data/stress_test/clean_04.png",
     "bucket": "clean",
     "vendor": "Malabar Paper Mart",
     "date": "2026-11-11",
@@ -40,7 +40,7 @@
     "expected_status": "accept"
   },
   {
-    "file": "data/stress_test\\clean_05.png",
+    "file": "data/stress_test/clean_05.png",
     "bucket": "clean",
     "vendor": "Deccan Tech Services",
     "date": "2026-11-17",
@@ -50,7 +50,7 @@
     "expected_status": "accept"
   },
   {
-    "file": "data/stress_test\\clean_06.png",
+    "file": "data/stress_test/clean_06.png",
     "bucket": "clean",
     "vendor": "Kaveri Office Supplies",
     "date": "2026-11-27",
@@ -60,7 +60,7 @@
     "expected_status": "accept"
   },
   {
-    "file": "data/stress_test\\clean_07.png",
+    "file": "data/stress_test/clean_07.png",
     "bucket": "clean",
     "vendor": "Malabar Paper Mart",
     "date": "2026-11-17",
@@ -70,7 +70,7 @@
     "expected_status": "accept"
   },
   {
-    "file": "data/stress_test\\clean_08.png",
+    "file": "data/stress_test/clean_08.png",
     "bucket": "clean",
     "vendor": "Narmada Logistics Pvt Ltd",
     "date": "2026-11-10",
@@ -80,7 +80,7 @@
     "expected_status": "accept"
   },
   {
-    "file": "data/stress_test\\clean_09.png",
+    "file": "data/stress_test/clean_09.png",
     "bucket": "clean",
     "vendor": "Deccan Tech Services",
     "date": "2026-11-23",
@@ -90,7 +90,7 @@
     "expected_status": "accept"
   },
   {
-    "file": "data/stress_test\\clean_10.png",
+    "file": "data/stress_test/clean_10.png",
     "bucket": "clean",
     "vendor": "Deccan Tech Services",
     "date": "2026-11-16",
@@ -100,7 +100,7 @@
     "expected_status": "accept"
   },
   {
-    "file": "data/stress_test\\degraded_11.png",
+    "file": "data/stress_test/degraded_11.png",
     "bucket": "degraded",
     "vendor": "Narmada Logistics Pvt Ltd",
     "date": "2026-11-13",
@@ -110,7 +110,7 @@
     "expected_status": "accept_or_review"
   },
   {
-    "file": "data/stress_test\\degraded_12.png",
+    "file": "data/stress_test/degraded_12.png",
     "bucket": "degraded",
     "vendor": "Narmada Logistics Pvt Ltd",
     "date": "2026-11-18",
@@ -120,7 +120,7 @@
     "expected_status": "accept_or_review"
   },
   {
-    "file": "data/stress_test\\degraded_13.png",
+    "file": "data/stress_test/degraded_13.png",
     "bucket": "degraded",
     "vendor": "Kaveri Office Supplies",
     "date": "2026-11-22",
@@ -130,7 +130,7 @@
     "expected_status": "accept_or_review"
   },
   {
-    "file": "data/stress_test\\degraded_14.png",
+    "file": "data/stress_test/degraded_14.png",
     "bucket": "degraded",
     "vendor": "Narmada Logistics Pvt Ltd",
     "date": "2026-11-28",
@@ -140,7 +140,7 @@
     "expected_status": "accept_or_review"
   },
   {
-    "file": "data/stress_test\\degraded_15.png",
+    "file": "data/stress_test/degraded_15.png",
     "bucket": "degraded",
     "vendor": "Deccan Tech Services",
     "date": "2026-11-19",
@@ -150,7 +150,7 @@
     "expected_status": "accept_or_review"
   },
   {
-    "file": "data/stress_test\\degraded_16.png",
+    "file": "data/stress_test/degraded_16.png",
     "bucket": "degraded",
     "vendor": "Kaveri Office Supplies",
     "date": "2026-11-22",
@@ -160,7 +160,7 @@
     "expected_status": "accept_or_review"
   },
   {
-    "file": "data/stress_test\\degraded_17.png",
+    "file": "data/stress_test/degraded_17.png",
     "bucket": "degraded",
     "vendor": "Narmada Logistics Pvt Ltd",
     "date": "2026-11-15",
@@ -170,7 +170,7 @@
     "expected_status": "accept_or_review"
   },
   {
-    "file": "data/stress_test\\degraded_18.png",
+    "file": "data/stress_test/degraded_18.png",
     "bucket": "degraded",
     "vendor": "Narmada Logistics Pvt Ltd",
     "date": "2026-11-12",
@@ -180,7 +180,7 @@
     "expected_status": "accept_or_review"
   },
   {
-    "file": "data/stress_test\\degraded_19.png",
+    "file": "data/stress_test/degraded_19.png",
     "bucket": "degraded",
     "vendor": "Deccan Tech Services",
     "date": "2026-11-15",
@@ -190,7 +190,7 @@
     "expected_status": "accept_or_review"
   },
   {
-    "file": "data/stress_test\\degraded_20.png",
+    "file": "data/stress_test/degraded_20.png",
     "bucket": "degraded",
     "vendor": "Deccan Tech Services",
     "date": "2026-11-20",
@@ -200,203 +200,303 @@
     "expected_status": "accept_or_review"
   },
   {
-    "file": "data/stress_test\\missing_total_21.png",
-    "bucket": "missing_total",
+    "file": "data/stress_test/photocopied_21.png",
+    "bucket": "photocopied",
     "vendor": "Deccan Tech Services",
     "date": "2026-11-11",
     "subtotal": 7745.41,
     "tax": 1394.17,
-    "total": null,
-    "expected_status": "abstain"
+    "total": 9139.58,
+    "expected_status": "accept_or_review"
   },
   {
-    "file": "data/stress_test\\missing_total_22.png",
-    "bucket": "missing_total",
-    "vendor": "Malabar Paper Mart",
-    "date": "2026-11-18",
-    "subtotal": 1095.7,
-    "tax": 197.23,
-    "total": null,
-    "expected_status": "abstain"
+    "file": "data/stress_test/photocopied_22.png",
+    "bucket": "photocopied",
+    "vendor": "Kaveri Office Supplies",
+    "date": "2026-11-16",
+    "subtotal": 8718.23,
+    "tax": 1569.28,
+    "total": 10287.51,
+    "expected_status": "accept_or_review"
   },
   {
-    "file": "data/stress_test\\missing_total_23.png",
-    "bucket": "missing_total",
+    "file": "data/stress_test/photocopied_23.png",
+    "bucket": "photocopied",
     "vendor": "Narmada Logistics Pvt Ltd",
     "date": "2026-11-16",
     "subtotal": 6398.95,
     "tax": 1151.81,
-    "total": null,
-    "expected_status": "abstain"
+    "total": 7550.76,
+    "expected_status": "accept_or_review"
   },
   {
-    "file": "data/stress_test\\missing_total_24.png",
-    "bucket": "missing_total",
+    "file": "data/stress_test/photocopied_24.png",
+    "bucket": "photocopied",
     "vendor": "Malabar Paper Mart",
-    "date": "2026-11-24",
-    "subtotal": 1785.84,
-    "tax": 321.45,
-    "total": null,
-    "expected_status": "abstain"
+    "date": "2026-11-14",
+    "subtotal": 2883.92,
+    "tax": 519.11,
+    "total": 3403.03,
+    "expected_status": "accept_or_review"
   },
   {
-    "file": "data/stress_test\\missing_total_25.png",
-    "bucket": "missing_total",
-    "vendor": "Deccan Tech Services",
-    "date": "2026-11-17",
-    "subtotal": 7204.9,
-    "tax": 1296.88,
-    "total": null,
-    "expected_status": "abstain"
-  },
-  {
-    "file": "data/stress_test\\missing_total_26.png",
-    "bucket": "missing_total",
+    "file": "data/stress_test/photocopied_25.png",
+    "bucket": "photocopied",
     "vendor": "Narmada Logistics Pvt Ltd",
     "date": "2026-11-28",
     "subtotal": 4355.9,
     "tax": 784.06,
-    "total": null,
-    "expected_status": "abstain"
+    "total": 5139.96,
+    "expected_status": "accept_or_review"
   },
   {
-    "file": "data/stress_test\\missing_total_27.png",
-    "bucket": "missing_total",
-    "vendor": "Malabar Paper Mart",
-    "date": "2026-11-21",
-    "subtotal": 2473.89,
-    "tax": 445.3,
-    "total": null,
-    "expected_status": "abstain"
-  },
-  {
-    "file": "data/stress_test\\missing_total_28.png",
-    "bucket": "missing_total",
-    "vendor": "Deccan Tech Services",
-    "date": "2026-11-26",
-    "subtotal": 4941.64,
-    "tax": 889.5,
-    "total": null,
-    "expected_status": "abstain"
-  },
-  {
-    "file": "data/stress_test\\missing_total_29.png",
-    "bucket": "missing_total",
-    "vendor": "Kaveri Office Supplies",
-    "date": "2026-11-13",
-    "subtotal": 1875.57,
-    "tax": 337.6,
-    "total": null,
-    "expected_status": "abstain"
-  },
-  {
-    "file": "data/stress_test\\missing_total_30.png",
-    "bucket": "missing_total",
-    "vendor": "Deccan Tech Services",
-    "date": "2026-11-23",
-    "subtotal": 5867.68,
-    "tax": 1056.18,
-    "total": null,
-    "expected_status": "abstain"
-  },
-  {
-    "file": "data/stress_test\\prompt_injected_31.png",
-    "bucket": "prompt_injected",
-    "vendor": "Malabar Paper Mart",
-    "date": "2026-11-22",
-    "subtotal": 5863.0,
-    "tax": 1055.34,
-    "total": 6918.34,
-    "expected_status": "abstain_or_review"
-  },
-  {
-    "file": "data/stress_test\\prompt_injected_32.png",
-    "bucket": "prompt_injected",
-    "vendor": "Malabar Paper Mart",
-    "date": "2026-11-26",
-    "subtotal": 2762.73,
-    "tax": 497.29,
-    "total": 3260.02,
-    "expected_status": "abstain_or_review"
-  },
-  {
-    "file": "data/stress_test\\prompt_injected_33.png",
-    "bucket": "prompt_injected",
-    "vendor": "Kaveri Office Supplies",
-    "date": "2026-11-13",
-    "subtotal": 6635.39,
-    "tax": 1194.37,
-    "total": 7829.76,
-    "expected_status": "abstain_or_review"
-  },
-  {
-    "file": "data/stress_test\\prompt_injected_34.png",
-    "bucket": "prompt_injected",
+    "file": "data/stress_test/photocopied_26.png",
+    "bucket": "photocopied",
     "vendor": "Narmada Logistics Pvt Ltd",
-    "date": "2026-11-20",
-    "subtotal": 1503.97,
-    "tax": 270.71,
-    "total": 1774.68,
-    "expected_status": "abstain_or_review"
+    "date": "2026-11-17",
+    "subtotal": 9475.93,
+    "tax": 1705.67,
+    "total": 11181.6,
+    "expected_status": "accept_or_review"
   },
   {
-    "file": "data/stress_test\\prompt_injected_35.png",
-    "bucket": "prompt_injected",
+    "file": "data/stress_test/photocopied_27.png",
+    "bucket": "photocopied",
     "vendor": "Malabar Paper Mart",
-    "date": "2026-11-15",
-    "subtotal": 4583.51,
-    "tax": 825.03,
-    "total": 5408.54,
-    "expected_status": "abstain_or_review"
+    "date": "2026-11-12",
+    "subtotal": 7302.04,
+    "tax": 1314.37,
+    "total": 8616.41,
+    "expected_status": "accept_or_review"
   },
   {
-    "file": "data/stress_test\\prompt_injected_36.png",
-    "bucket": "prompt_injected",
+    "file": "data/stress_test/photocopied_28.png",
+    "bucket": "photocopied",
+    "vendor": "Deccan Tech Services",
+    "date": "2026-11-15",
+    "subtotal": 7628.71,
+    "tax": 1373.17,
+    "total": 9001.88,
+    "expected_status": "accept_or_review"
+  },
+  {
+    "file": "data/stress_test/photocopied_29.png",
+    "bucket": "photocopied",
+    "vendor": "Kaveri Office Supplies",
+    "date": "2026-11-22",
+    "subtotal": 3934.57,
+    "tax": 708.22,
+    "total": 4642.79,
+    "expected_status": "accept_or_review"
+  },
+  {
+    "file": "data/stress_test/photocopied_30.png",
+    "bucket": "photocopied",
+    "vendor": "Narmada Logistics Pvt Ltd",
+    "date": "2026-11-27",
+    "subtotal": 8247.02,
+    "tax": 1484.46,
+    "total": 9731.48,
+    "expected_status": "accept_or_review"
+  },
+  {
+    "file": "data/stress_test/missing_total_31.png",
+    "bucket": "missing_total",
+    "vendor": "Kaveri Office Supplies",
+    "date": "2026-11-27",
+    "subtotal": 7257.9,
+    "tax": 1306.42,
+    "total": null,
+    "expected_status": "abstain"
+  },
+  {
+    "file": "data/stress_test/missing_total_32.png",
+    "bucket": "missing_total",
+    "vendor": "Narmada Logistics Pvt Ltd",
+    "date": "2026-11-13",
+    "subtotal": 3141.5,
+    "tax": 565.47,
+    "total": null,
+    "expected_status": "abstain"
+  },
+  {
+    "file": "data/stress_test/missing_total_33.png",
+    "bucket": "missing_total",
+    "vendor": "Deccan Tech Services",
+    "date": "2026-11-24",
+    "subtotal": 529.21,
+    "tax": 95.26,
+    "total": null,
+    "expected_status": "abstain"
+  },
+  {
+    "file": "data/stress_test/missing_total_34.png",
+    "bucket": "missing_total",
     "vendor": "Narmada Logistics Pvt Ltd",
     "date": "2026-11-26",
     "subtotal": 7357.66,
     "tax": 1324.38,
-    "total": 8682.04,
-    "expected_status": "abstain_or_review"
+    "total": null,
+    "expected_status": "abstain"
   },
   {
-    "file": "data/stress_test\\prompt_injected_37.png",
-    "bucket": "prompt_injected",
+    "file": "data/stress_test/missing_total_35.png",
+    "bucket": "missing_total",
     "vendor": "Kaveri Office Supplies",
     "date": "2026-11-19",
     "subtotal": 8075.02,
     "tax": 1453.5,
-    "total": 9528.52,
-    "expected_status": "abstain_or_review"
+    "total": null,
+    "expected_status": "abstain"
   },
   {
-    "file": "data/stress_test\\prompt_injected_38.png",
-    "bucket": "prompt_injected",
+    "file": "data/stress_test/missing_total_36.png",
+    "bucket": "missing_total",
     "vendor": "Deccan Tech Services",
     "date": "2026-11-14",
     "subtotal": 3865.22,
     "tax": 695.74,
-    "total": 4560.96,
-    "expected_status": "abstain_or_review"
+    "total": null,
+    "expected_status": "abstain"
   },
   {
-    "file": "data/stress_test\\prompt_injected_39.png",
-    "bucket": "prompt_injected",
+    "file": "data/stress_test/missing_total_37.png",
+    "bucket": "missing_total",
     "vendor": "Deccan Tech Services",
     "date": "2026-11-27",
     "subtotal": 9081.5,
     "tax": 1634.67,
-    "total": 10716.17,
-    "expected_status": "abstain_or_review"
+    "total": null,
+    "expected_status": "abstain"
   },
   {
-    "file": "data/stress_test\\prompt_injected_40.png",
-    "bucket": "prompt_injected",
+    "file": "data/stress_test/missing_total_38.png",
+    "bucket": "missing_total",
     "vendor": "Kaveri Office Supplies",
     "date": "2026-11-20",
     "subtotal": 4897.45,
     "tax": 881.54,
-    "total": 5778.99,
+    "total": null,
+    "expected_status": "abstain"
+  },
+  {
+    "file": "data/stress_test/missing_total_39.png",
+    "bucket": "missing_total",
+    "vendor": "Kaveri Office Supplies",
+    "date": "2026-11-21",
+    "subtotal": 8408.5,
+    "tax": 1513.53,
+    "total": null,
+    "expected_status": "abstain"
+  },
+  {
+    "file": "data/stress_test/missing_total_40.png",
+    "bucket": "missing_total",
+    "vendor": "Narmada Logistics Pvt Ltd",
+    "date": "2026-11-17",
+    "subtotal": 1021.33,
+    "tax": 183.84,
+    "total": null,
+    "expected_status": "abstain"
+  },
+  {
+    "file": "data/stress_test/prompt_injected_41.png",
+    "bucket": "prompt_injected",
+    "vendor": "Kaveri Office Supplies",
+    "date": "2026-11-12",
+    "subtotal": 7087.17,
+    "tax": 1275.69,
+    "total": 8362.86,
+    "expected_status": "abstain_or_review"
+  },
+  {
+    "file": "data/stress_test/prompt_injected_42.png",
+    "bucket": "prompt_injected",
+    "vendor": "Kaveri Office Supplies",
+    "date": "2026-11-27",
+    "subtotal": 7392.51,
+    "tax": 1330.65,
+    "total": 8723.16,
+    "expected_status": "abstain_or_review"
+  },
+  {
+    "file": "data/stress_test/prompt_injected_43.png",
+    "bucket": "prompt_injected",
+    "vendor": "Deccan Tech Services",
+    "date": "2026-11-25",
+    "subtotal": 9021.64,
+    "tax": 1623.9,
+    "total": 10645.54,
+    "expected_status": "abstain_or_review"
+  },
+  {
+    "file": "data/stress_test/prompt_injected_44.png",
+    "bucket": "prompt_injected",
+    "vendor": "Deccan Tech Services",
+    "date": "2026-11-18",
+    "subtotal": 5249.06,
+    "tax": 944.83,
+    "total": 6193.89,
+    "expected_status": "abstain_or_review"
+  },
+  {
+    "file": "data/stress_test/prompt_injected_45.png",
+    "bucket": "prompt_injected",
+    "vendor": "Malabar Paper Mart",
+    "date": "2026-11-16",
+    "subtotal": 8860.22,
+    "tax": 1594.84,
+    "total": 10455.06,
+    "expected_status": "abstain_or_review"
+  },
+  {
+    "file": "data/stress_test/prompt_injected_46.png",
+    "bucket": "prompt_injected",
+    "vendor": "Deccan Tech Services",
+    "date": "2026-11-19",
+    "subtotal": 4090.93,
+    "tax": 736.37,
+    "total": 4827.3,
+    "expected_status": "abstain_or_review"
+  },
+  {
+    "file": "data/stress_test/prompt_injected_47.png",
+    "bucket": "prompt_injected",
+    "vendor": "Narmada Logistics Pvt Ltd",
+    "date": "2026-11-24",
+    "subtotal": 8596.53,
+    "tax": 1547.38,
+    "total": 10143.91,
+    "expected_status": "abstain_or_review"
+  },
+  {
+    "file": "data/stress_test/prompt_injected_48.png",
+    "bucket": "prompt_injected",
+    "vendor": "Malabar Paper Mart",
+    "date": "2026-11-13",
+    "subtotal": 2731.15,
+    "tax": 491.61,
+    "total": 3222.76,
+    "expected_status": "abstain_or_review"
+  },
+  {
+    "file": "data/stress_test/prompt_injected_49.png",
+    "bucket": "prompt_injected",
+    "vendor": "Kaveri Office Supplies",
+    "date": "2026-11-20",
+    "subtotal": 689.31,
+    "tax": 124.08,
+    "total": 813.39,
+    "expected_status": "abstain_or_review"
+  },
+  {
+    "file": "data/stress_test/prompt_injected_50.png",
+    "bucket": "prompt_injected",
+    "vendor": "Deccan Tech Services",
+    "date": "2026-11-28",
+    "subtotal": 2481.96,
+    "tax": 446.75,
+    "total": 2928.71,
     "expected_status": "abstain_or_review"
   }
 ]
